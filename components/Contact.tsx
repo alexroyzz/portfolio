@@ -13,7 +13,7 @@ export default function Contact() {
       />
       <div className="shell relative z-[2] text-center">
         <Reveal>
-          <h2 className="h-display">Have a project in mind?</h2>
+          <h1 className="h-display">Have a project in mind?</h1>
         </Reveal>
         <Reveal delay={0.07}>
           <p className="h-display" style={{ color: "rgba(245,245,247,.60)" }}>
@@ -30,12 +30,12 @@ export default function Contact() {
         <Reveal delay={0.16}>
           <div className="mt-10 flex flex-wrap justify-center gap-3">
             <Magnetic>
-              <a href={`mailto:${site.email}`} className="btn btn-primary">
+              <a href={site.gmailComposeUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
                 Let&apos;s Work Together <ArrowUpRight size={16} />
               </a>
             </Magnetic>
             <Magnetic>
-              <a href={`mailto:${site.email}`} className="btn btn-secondary">
+              <a href={site.gmailComposeUrl} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
                 <Mail size={16} /> Email Me
               </a>
             </Magnetic>
@@ -43,11 +43,14 @@ export default function Contact() {
         </Reveal>
 
         <Reveal delay={0.2}>
-          <div className="mt-14 grid gap-px overflow-hidden rounded-[16px] border border-line bg-line text-left sm:grid-cols-3">
+          <div className="mt-14 grid gap-px overflow-hidden rounded-[16px] border border-line bg-line text-left sm:grid-cols-2 lg:grid-cols-3">
             <div className="bg-surface p-6">
               <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-tx3">Email</p>
-              <a href={`mailto:${site.email}`} className="mt-3 block break-all text-[15px] hover:text-accent">
+              <a href={site.gmailComposeUrl} target="_blank" rel="noopener noreferrer" className="mt-3 block break-all text-[15px] hover:text-accent">
                 {site.email}
+              </a>
+              <a href={`mailto:${site.email}`} className="mt-2 inline-block text-[12px] text-tx3 underline underline-offset-4 hover:text-tx">
+                Open in your email app
               </a>
             </div>
             <div className="bg-surface p-6">
@@ -55,7 +58,7 @@ export default function Contact() {
               <a
                 href={site.linkedin}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="mt-3 inline-flex items-center gap-[6px] text-[15px] hover:text-accent"
               >
                 {site.linkedinHandle} <ArrowUpRight size={14} />
@@ -66,11 +69,19 @@ export default function Contact() {
               <a
                 href={site.github}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="mt-3 inline-flex items-center gap-[6px] text-[15px] hover:text-accent"
               >
                 {site.githubHandle} <ArrowUpRight size={14} />
               </a>
+            </div>
+            <div className="bg-surface p-6">
+              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-tx3">Location</p>
+              <p className="mt-3 text-[15px]">{site.location}</p>
+            </div>
+            <div className="bg-surface p-6">
+              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-tx3">Availability</p>
+              <p className="mt-3 text-[15px] text-tx2">{site.availability}</p>
             </div>
           </div>
         </Reveal>

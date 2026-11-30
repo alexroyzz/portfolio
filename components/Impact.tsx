@@ -4,7 +4,7 @@ import Reveal from "./Reveal"
 
 export default function Impact() {
   return (
-    <section id="about" className="section">
+    <section id="achievements" className="section border-t border-line">
       <div className="shell">
         <Reveal>
           <p className="eyebrow">Proof of work</p>

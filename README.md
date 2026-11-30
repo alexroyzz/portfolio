@@ -17,7 +17,14 @@ Deploy on Vercel: push to GitHub → Import Project → default Next.js settings
 ```
 app/
   layout.tsx        # fonts, SEO metadata, Open Graph, nav/footer shell
-  page.tsx          # section composition (the page journey)
+  page.tsx          # concise home page
+  about/page.tsx    # professional background
+  skills/page.tsx   # categorized technical skills
+  projects/page.tsx # featured and additional projects
+  experience/page.tsx
+  education/page.tsx
+  contact/page.tsx
+  template.tsx      # reduced-motion-aware route transition
   globals.css       # design tokens, typography scale, component classes
   robots.ts         # robots.txt
   sitemap.ts        # sitemap.xml
@@ -30,16 +37,18 @@ components/
 data/
   site.ts           # profile, nav, stats, services, process, experience, certs
   projects.ts       # all project content (typed)
-public/assets/      # optimised .webp product screenshots
+public/assets/      # optimised product screenshots and original certificate images
+public/deepak-fullstack-resume.pdf
 ```
 
 ## Editing content
 
-All copy lives in `data/`. **No content is hardcoded inside components.**
+Profile details, skills, experience, certificates and project data live in `data/`. Longer page introductions remain in their page components.
 
-- Add or edit a project → `data/projects.ts` (title, subtitle, description, technologies, features, gallery, liveUrl, githubUrl, result).
-- Change stats, services, process steps, experience, certifications → `data/site.ts`.
-- New screenshots → drop a `.webp` in `public/assets/` and reference it as `/assets/name.webp`.
+- Add or edit a featured project → `data/projects.ts` (title, subtitle, description, technologies, features, gallery, verified liveUrl/githubUrl, result).
+- Change profile, navigation, skill categories, experience, certifications or additional projects → `data/site.ts`.
+- New screenshots or certificate images → add them in `public/assets/` and reference them from the relevant data.
+- Replace the downloadable resume at `public/deepak-fullstack-resume.pdf` to update the Home page download.
 
 ## Motion system
 

@@ -1,11 +1,14 @@
 "use client"
 
+import Link from "next/link"
+import { usePathname } from "next/navigation"
 import { useEffect, useState } from "react"
 import { Menu, X } from "lucide-react"
 import { navLinks, site } from "@/data/site"
 import Magnetic from "./Magnetic"
 
 export default function Nav() {
+  const pathname = usePathname()
   const [stuck, setStuck] = useState(false)
   const [open, setOpen] = useState(false)
 
@@ -23,6 +26,8 @@ export default function Nav() {
     }
   }, [open])
 
+  useEffect(() => setOpen(false), [pathname])
+
   return (
     <header
       className={`fixed inset-x-0 top-0 z-[900] transition-all duration-500 ease-smooth ${
@@ -30,29 +35,32 @@ export default function Nav() {
       }`}
     >
       <nav className="shell flex items-center justify-between py-[18px]" aria-label="Primary">
-        <a href="#top" className="flex items-center gap-[9px] font-display text-[17px] font-semibold tracking-tight">
+        <Link href="/" className="flex items-center gap-[9px] font-display text-[17px] font-semibold tracking-tight">
           <span className="h-[7px] w-[7px] rounded-full bg-mint" />
           {site.name}
-        </a>
+        </Link>
 
         <ul className="hidden items-center gap-8 lg:flex">
           {navLinks.map((l) => (
             <li key={l.href}>
-              <a
+              <Link
                 href={l.href}
-                className="text-[14px] text-tx2 transition-colors duration-300 hover:text-tx"
+                aria-current={pathname === l.href ? "page" : undefined}
+                className={`text-[14px] transition-colors duration-300 hover:text-tx ${
+                  pathname === l.href ? "text-tx" : "text-tx2"
+                }`}
               >
                 {l.label}
-              </a>
+              </Link>
             </li>
           ))}
         </ul>
 
         <div className="hidden lg:block">
           <Magnetic>
-            <a href="#contact" className="btn btn-secondary !py-[10px] !text-[13.5px]">
+            <Link href="/contact" className="btn btn-secondary !py-[10px] !text-[13.5px]">
               Let&apos;s Talk
-            </a>
+            </Link>
           </Magnetic>
         </div>
 
@@ -72,19 +80,22 @@ export default function Nav() {
           <ul className="shell flex flex-col gap-1 py-4">
             {navLinks.map((l) => (
               <li key={l.href}>
-                <a
+                <Link
                   href={l.href}
                   onClick={() => setOpen(false)}
-                  className="block rounded-xl px-2 py-3 text-[17px] text-tx2 transition-colors hover:text-tx"
+                  aria-current={pathname === l.href ? "page" : undefined}
+                  className={`block rounded-xl px-2 py-3 text-[17px] transition-colors hover:text-tx ${
+                    pathname === l.href ? "bg-white/[.04] text-tx" : "text-tx2"
+                  }`}
                 >
                   {l.label}
-                </a>
+                </Link>
               </li>
             ))}
             <li className="pt-2">
-              <a href="#contact" onClick={() => setOpen(false)} className="btn btn-primary w-full justify-center">
+              <Link href="/contact" onClick={() => setOpen(false)} className="btn btn-primary w-full justify-center">
                 Let&apos;s Talk
-              </a>
+              </Link>
             </li>
           </ul>
         </div>

@@ -1,35 +1,54 @@
-import { ArrowUpRight, Github } from "lucide-react"
+import { ArrowUpRight, ExternalLink, Github } from "lucide-react"
 import { moreProjects, site } from "@/data/site"
+import { projects } from "@/data/projects"
 import Reveal from "./Reveal"
 import Magnetic from "./Magnetic"
+import ProjectSection from "./ProjectSection"
+import TechBadge from "./TechBadge"
 
 export default function MoreProjects() {
+  const employeeProject = projects.find((project) => project.id === "taskledger")
+
   return (
-    <section className="section border-t border-line">
-      <div className="shell">
+    <section id="more-projects" className="border-t border-line">
+      <div className="shell pt-[clamp(72px,9vw,120px)]">
         <Reveal>
-          <p className="eyebrow">More things I&apos;ve built</p>
+          <p className="eyebrow">Additional projects</p>
         </Reveal>
         <Reveal delay={0.06}>
-          <h2 className="h2 mt-6 max-w-[22ch]">Live tools, smaller builds and experiments.</h2>
+          <h2 className="h1 gradient-text mt-6 max-w-[22ch]">More things I&apos;ve built.</h2>
         </Reveal>
+        <Reveal delay={0.1}>
+          <p className="lead mt-5">Small applications and experiments, each with its own repository and verified demo links where available.</p>
+        </Reveal>
+      </div>
 
-        <div className="mt-11 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+      {employeeProject ? <ProjectSection project={employeeProject} /> : null}
+
+      <div className="shell">
+        <div className="grid gap-4 pb-10 md:grid-cols-2 xl:grid-cols-3">
           {moreProjects.map((p, i) => (
             <Reveal key={p.title} delay={i * 0.06}>
-              <a
-                href={p.href}
-                target="_blank"
-                rel="noreferrer"
-                className="group flex h-full flex-col rounded-[18px] border border-line bg-surface p-7 transition-all duration-500 ease-smooth hover:-translate-y-[3px] hover:border-line2 hover:bg-raised"
-              >
+              <article className="flex h-full flex-col rounded-[18px] border border-line bg-surface p-6 transition-all duration-500 ease-smooth hover:-translate-y-[3px] hover:border-line2 hover:bg-raised">
                 <span className="font-mono text-[11.5px] text-tx3">{p.n}</span>
-                <h3 className="h3 mt-5">{p.title}</h3>
+                <h3 className="h3 mt-4">{p.title}</h3>
                 <p className="mt-3 flex-1 text-[14.5px] leading-[1.6] text-tx2">{p.body}</p>
-                <span className="mt-6 inline-flex items-center gap-2 text-[13.5px] text-tx2 transition-colors group-hover:text-tx">
-                  {p.cta} <ArrowUpRight size={15} />
-                </span>
-              </a>
+                <ul className="mt-5 flex flex-wrap gap-2">
+                  {p.technologies.map((technology) => (
+                    <TechBadge key={technology} name={technology} className="!px-[10px] !py-[5px] !text-[11px]" />
+                  ))}
+                </ul>
+                <div className="mt-6 flex flex-wrap gap-2">
+                  {p.liveUrl ? (
+                    <a href={p.liveUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary !px-4 !py-2 !text-[13px]">
+                      Live demo <ExternalLink size={14} />
+                    </a>
+                  ) : null}
+                  <a href={p.githubUrl} target="_blank" rel="noopener noreferrer" className="btn btn-secondary !px-4 !py-2 !text-[13px]">
+                    <Github size={14} /> Repository <ArrowUpRight size={14} />
+                  </a>
+                </div>
+              </article>
             </Reveal>
           ))}
         </div>
@@ -44,7 +63,7 @@ export default function MoreProjects() {
               </p>
             </div>
             <Magnetic>
-              <a href={site.github} target="_blank" rel="noreferrer" className="btn btn-secondary">
+              <a href={site.github} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
                 <Github size={16} /> {site.githubHandle}
               </a>
             </Magnetic>

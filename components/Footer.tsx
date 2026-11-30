@@ -1,4 +1,5 @@
 import { ArrowUp } from "lucide-react"
+import Link from "next/link"
 import { site } from "@/data/site"
 
 export default function Footer() {
@@ -11,9 +12,13 @@ export default function Footer() {
           &copy; {year} {site.name} &mdash; {site.title}
         </p>
         <p>{site.location}</p>
-        <a href="#top" className="inline-flex items-center gap-2 transition-colors hover:text-tx">
-          Back to top <ArrowUp size={14} />
-        </a>
+        <div className="flex items-center gap-5">
+          <a href={site.github} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-tx">GitHub</a>
+          <a href={site.linkedin} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-tx">LinkedIn</a>
+          <Link href="/#top" className="inline-flex items-center gap-2 transition-colors hover:text-tx">
+            Back to top <ArrowUp size={14} />
+          </Link>
+        </div>
       </div>
     </footer>
   )

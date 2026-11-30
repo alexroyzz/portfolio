@@ -25,6 +25,9 @@ const body = Inter({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://deepak-portfolio.vercel.app"),
+  alternates: {
+    canonical: "/",
+  },
   title: "Deepak — Full Stack Developer",
   description:
     "Deepak is a full stack developer in Delhi, India, building and deploying fast, secure e-commerce, B2B wholesale and AI-powered web products with React, Next.js, Node.js, Express and MongoDB.",
@@ -41,6 +44,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_IN",
+    url: "https://deepak-portfolio.vercel.app",
     title: "Deepak — Full Stack Developer",
     description:
       "I build real-world web products that turn ideas into business. Live e-commerce, B2B wholesale and AI platforms built with React, Node.js and MongoDB.",
@@ -68,15 +72,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ScrollProgress />
         <CursorGlow />
         <a
-          href="#work"
+          href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[10000] focus:rounded-xl focus:border focus:border-line2 focus:bg-raised focus:px-4 focus:py-2"
         >
-          Skip to work
+          Skip to content
         </a>
         <Intro />
         <div className="page-shell">
           <Nav />
-          <main id="top">{children}</main>
+          <main id="main-content">{children}</main>
           <Footer />
         </div>
       </body>

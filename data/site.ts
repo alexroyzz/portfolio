@@ -3,10 +3,11 @@ export const site = {
   title: "Full Stack Developer",
   location: "Delhi, India",
   education: "BCA, MDU — 2026",
-  email: "Deepakkmr.dev@gmail.com",
+  email: "deepakkumar.contect@gmail.com",
+  gmailComposeUrl: "https://mail.google.com/mail/?view=cm&fs=1&to=deepakkumar.contect@gmail.com",
   github: "https://github.com/alexroyzz",
   githubHandle: "@alexroyzz",
-  linkedin: "https://www.linkedin.com/in/deepaklinkdin",
+  linkedin: "https://linkedin.com/in/deepaklinkdin",
   linkedinHandle: "in/deepaklinkdin",
   headline: {
     before: "I build real-world web products that turn ideas into ",
@@ -18,12 +19,13 @@ export const site = {
 } as const
 
 export const navLinks = [
-  { label: "Home", href: "#top" },
-  { label: "About", href: "#about" },
-  { label: "Work", href: "#work" },
-  { label: "Experience", href: "#experience" },
-  { label: "Skills", href: "#skills" },
-  { label: "Contact", href: "#contact" },
+  { label: "Home", href: "/" },
+  { label: "About", href: "/about" },
+  { label: "Skills", href: "/skills" },
+  { label: "Projects", href: "/projects" },
+  { label: "Experience", href: "/experience" },
+  { label: "Education", href: "/education" },
+  { label: "Contact", href: "/contact" },
 ] as const
 
 export const tech = [
@@ -65,6 +67,34 @@ export const services = [
   },
 ] as const
 
+export const skillGroups = [
+  {
+    title: "Programming Languages",
+    body: "Languages used across client and server-side projects.",
+    skills: ["JavaScript", "TypeScript"],
+  },
+  {
+    title: "Frontend Development",
+    body: "Responsive interfaces and interactive web experiences.",
+    skills: ["React.js", "Next.js", "HTML5", "Tailwind CSS", "Bootstrap", "Framer Motion"],
+  },
+  {
+    title: "Backend Development",
+    body: "Server-side applications, APIs, authentication and integrations.",
+    skills: ["Node.js", "Express.js", "REST API", "JWT", "Redis", "Helmet", "Rate limiting"],
+  },
+  {
+    title: "Databases",
+    body: "Relational, document and in-memory data stores.",
+    skills: ["MongoDB", "MySQL", "PostgreSQL"],
+  },
+  {
+    title: "Development Tools",
+    body: "Tools and services used to build, test and deploy projects.",
+    skills: ["Git", "GitHub", "Postman", "Docker", "CI/CD", "Vercel", "Render", "Cloudinary", "Razorpay", "Brevo"],
+  },
+] as const
+
 export const process = [
   { n: "01", title: "Understand", body: "Start with the business, not the stack. What does this product need to do, who uses it, and what counts as success?" },
   { n: "02", title: "Architect", body: "Data model, API surface and component structure decided up front — so features can be added later without rewrites." },
@@ -80,29 +110,43 @@ export const experience = [
     place: "Delhi, India",
     role: "Full Stack Developer \u00b7 Freelance",
     title: "Alyona Bags \u2014 E-commerce & Wholesale",
-    body: "Built a full-stack e-commerce platform with 48 REST API endpoints, bringing in 23+ new customers and 80+ units sold in the first month. Added Redis caching and lazy loading to cut API response time from ~450 ms to under 90 ms, and implemented JWT auth, order tracking and automatic PDF invoice emails. Integrated Razorpay with server-side pricing, signature verification and automatic refunds, delivered a 7-section admin dashboard, and backed it with 45 automated tests \u2014 scoring 100/100 on Lighthouse Performance and SEO.",
+    liveUrl: "https://alyonabags.com",
+    body: "Delivered the storefront and seven-section admin dashboard, owning API design, payment and authentication flows, performance work and production QA. The launch brought 80+ units sold and 23+ new customers in its first month; Redis tuning cut API response times from ~450 ms to under 90 ms, and desktop Performance and SEO scored 100/100.",
+    technologies: ["React", "Node.js", "Express.js", "MongoDB", "Redis", "Razorpay", "Tailwind CSS"],
   },
   {
     when: "JUN \u2014 AUG 2026",
     place: "Delhi, India",
     role: "Full Stack Developer \u00b7 Freelance",
     title: "BagHaus B2B \u2014 Bags Wholesale",
-    body: "Built a B2B wholesale lead-generation site for a tote bag manufacturer \u2014 10 products across 6 categories and 23 REST endpoints \u2014 generating 32+ bulk enquiries in the first 6 weeks. Designed a lead-capture flow with Request Quote, WhatsApp and Call Now (about 45% of enquiries arrive via WhatsApp), secured the backend with JWT, Helmet and rate limiting, and created a 5-section admin panel that tracks every enquiry through 4 stages.",
+    liveUrl: "https://baghaus.in",
+    body: "Built and deployed the wholesale catalogue, lead-capture flows and five-section admin panel, securing APIs and tracking enquiries through four stages. The platform generated 32+ bulk enquiries in its first six weeks, with about 45% arriving via WhatsApp.",
+    technologies: ["React", "Node.js", "Express.js", "MongoDB", "JWT", "Tailwind CSS", "Framer Motion"],
   },
 ] as const
 
 export const certifications = [
-  { title: "PRDV401: Introduction to JavaScript I", issuer: "Saylor University" },
-  { title: "PRDV402: Introduction to JavaScript II", issuer: "Saylor University" },
-  { title: "How to Become a Web Developer", issuer: "IBM SkillsBuild" },
-  { title: "Software Product Developer", issuer: "Skill India Digital Hub" },
-  { title: "Web Developer", issuer: "nasscom" },
-  { title: "Bachelor of Computer Applications", issuer: "Maharishi Dayanand University — 2026", education: true },
+  { title: "PRDV401: Introduction to JavaScript I", issuer: "Saylor University", src: "/assets/certificate-saylor-prdv401.jpg" },
+  { title: "PRDV402: Introduction to JavaScript II", issuer: "Saylor University", src: "/assets/certificate-saylor-prdv402.jpg" },
+  { title: "How to Become a Web Developer", issuer: "IBM SkillsBuild", src: "/assets/certificate-ibm-web-developer.jpg" },
+  { title: "Web Developer", issuer: "NASSCOM · Skill India Digital Hub", src: "/assets/certificate-web-developer-skill-india.jpg" },
+  { title: "Data Resilience in MongoDB Self-Managed Deployments", issuer: "MongoDB", src: "/assets/certificate-mongodb-data-resilience.jpg" },
+  { title: "Front-End Software Engineering Job Simulation", issuer: "Skyscanner · Forage", src: "/assets/certificate-skyscanner-frontend-simulation.jpg" },
 ] as const
 
-export const moreProjects = [
-  { n: "01", title: "LabelCrop", body: "A free Next.js tool that turns A4 Flipkart/Meesho shipping-label PDFs into 4\u00d76 thermal-printer pages, saving sellers ~25 minutes per 100 labels. Fully client-side \u2014 no backend, no uploads \u2014 with batch processing for up to 20 PDFs and a copyable SKU picklist.", href: "https://croplabelfree.online", cta: "Visit live site" },
-  { n: "02", title: "Blog Website", body: "A content-driven blog built with the MERN stack \u2014 posts, routing and a clean reading layout.", href: "https://github.com/alexroyzz", cta: "View on GitHub" },
-  { n: "03", title: "MidNightCafe", body: "A cafe website focused on layout, typography and a warm, atmospheric front-end experience.", href: "https://github.com/alexroyzz", cta: "View on GitHub" },
-  { n: "04", title: "Weather App", body: "A React app consuming a third-party weather API with live search and clean state handling.", href: "https://github.com/alexroyzz", cta: "View on GitHub" },
-] as const
+type AdditionalProject = {
+  n: string
+  title: string
+  body: string
+  technologies: string[]
+  liveUrl?: string
+  githubUrl: string
+}
+
+export const moreProjects: AdditionalProject[] = [
+  { n: "01", title: "FoodApp Next.js", body: "A full-stack food ordering application built with Next.js and TypeScript, using PostgreSQL and Prisma for typed data access.", technologies: ["Next.js", "TypeScript", "PostgreSQL", "Prisma"], githubUrl: "https://github.com/alexroyzz/FoodApp-Next.js" },
+  { n: "02", title: "TaskFlow Daily Task Manager", body: "A daily task manager with task creation, completion filters, progress statistics and automatic carry-forward or cleanup using MySQL and scheduled jobs.", technologies: ["MySQL", "Scheduled jobs"], githubUrl: "https://github.com/alexroyzz/TaskFlow-Daily-Task-Manager" },
+  { n: "03", title: "MidNightCafe", body: "A responsive React cafe website with smooth navigation, menu, gallery and contact sections.", technologies: ["React"], githubUrl: "https://github.com/alexroyzz/MidNightCafe" },
+  { n: "04", title: "Weather App", body: "A React weather application for searching locations and displaying real-time weather data through API integration.", technologies: ["React", "Weather API"], githubUrl: "https://github.com/alexroyzz/Weather-app" },
+  { n: "05", title: "Blog Website", body: "A responsive HTML, CSS and JavaScript blog with trending posts, recent articles, category filters and search.", technologies: ["HTML", "CSS", "JavaScript"], liveUrl: "https://alexroyzz.github.io/blog-website/", githubUrl: "https://github.com/alexroyzz/blog-website" },
+]
